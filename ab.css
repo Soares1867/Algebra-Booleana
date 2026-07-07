@@ -1,0 +1,54 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 40px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #0056b3;
+}
+
+
+
+/* Transforma o link no próprio botão */
+.aula-link {
+    display: block;                 /* Faz o link ocupar a linha toda */
+    padding: 16px 20px;             /* Espaçamento interno (confortável para o clique) */
+    margin-bottom: 12px;            /* Espaço entre um botão e outro */
+    background-color: #0056b3;      /* Cor de fundo */
+    color: #ffffff;                 /* Cor do texto */
+    text-decoration: none;          /* Remove o sublinhado padrão de link */
+    border-radius: 6px;             /* Cantos levemente arredondados */
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.1s ease; /* Transições suaves */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Sombra sutil profissional */
+}
+
+/* Efeito de passar o mouse (Hover) */
+.aula-link:hover {
+    background-color: #003d82;      /* Tom mais escuro ao passar o mouse */
+    transform: translateY(-1px);    /* Sutil efeito de "levantar" o botão */
+}
+
+/* Efeito de clique (Active) */
+.aula-link:active {
+    transform: translateY(1px);     /* Efeito de "afundar" ao ser clicado */
+}
+
+/* Destaque opcional para a palavra "AULA X" */
+.aula-numero {
+    font-weight: bold;
+    color: #ffd700;                 /* Um tom dourado/amarelo para contrastar com o azul */
+    margin-right: 5px;
+}

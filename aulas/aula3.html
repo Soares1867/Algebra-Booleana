@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 3: Operadores Lógicos</title>
+    <link rel="stylesheet" href="aula3.css">
+</head>
+
+
+<body>
+<div class="container">
+    <header>
+        <a href="../index.html" class="btn-voltar">⬅ Voltar ao Menu de Aulas</a>
+    </header>
+
+    <main>
+        <article>
+            <h1>Aula 3: Operadores Lógicos</h1> <p class="subtitulo">Base teórica: Tocci - Sistemas Digitais</p>
+            <p class="subtitulo">Base teórica: Iezzi - Fundamentos da Matemática Elementar; Vol. 1</p>
+            
+            <section>
+                <h2>Introdução</h2>
+                <h3>1. Dois Estados</h3>
+                
+                <p>Entendemos que a comunicação para o nível do computador é em binário por ter apenas 2 estados.</p>
+                <p>E que, assim como o garoto com a lanterna, definimos os dois estados como a existência de pulso ou não. Na eletrônica, isso se traduz na presença de uma tensão elétrica ou na ausência dela.</p>
+                <p>Sabemos que mapeamos isso como os estados <strong>0</strong> e <strong>1</strong>, mas que também existem várias outras formas de representar esses dois mundos opostos:</p>
+                
+                <div class="espaco-imagem">
+                    <img src="imagens/estados_binarios_falso_verdadeiro.png" alt="Tabela mostrando correlação: 1 é Igual a Ligado, Verdadeiro, High, Sim; 0 é Igual a Desligado, Falso, Low, Não">
+                </div>
+
+                <p>Pode ser com as palavras <strong>Verdadeiro</strong> e <strong>Falso</strong> (Verdadeiro = 1, Falso = 0).</p>
+                
+                <p>Foi pensando nisso que:</p>
+                <p>Em 1854, um matemático chamado <strong>George Boole</strong> escreveu <em>"Uma investigação das leis do pensamento"</em>, em que descrevia o modo como se toma decisões lógicas com base em circunstâncias verdadeiras ou falsas.</p> 
+                
+                <p>O método que ele descreveu é hoje conhecido como <strong>lógica booleana</strong>. Em outras palavras:</p>
+                
+                <div class="bloco-boole">
+                    <span class="aspas-decorativa">“</span>
+                    <p class="texto-boole">
+                        MELHORAR ISSO. Pensar com a lógica booleana é como obedecer às regras da sua mãe: <em>"Você só vai brincar lá fora <strong>SE</strong> terminar a lição <strong>E</strong> se não estiver chovendo"</em>. O computador faz exatamente isso! Ele olha para o mundo usando apenas duas respostas: <strong>Sim (1)</strong> ou <strong>Não (0)</strong>.
+                    </p>
+                </div>
+                
+                <p>MELHORAR ISSO. Graças a esse pensamento, quase um século depois, Claude Shannon percebeu que essas mesmas regras de "Verdadeiro ou Falso" podiam ser aplicadas perfeitamente para controlar chaves elétricas (transistores). O casamento perfeito estava feito!</p>
+            </section>
+            
+            <section>
+                <h3>2.Diferença álgebra booleana x convencional</h3>
+                <P>Na Algebra Booleana, as constantes e variáveis podem ter apenas dois valores possíveis, 0 ou 1. Desse modo, as variáveis booleanas 0 e 1 não representam efetivamente números, mas o estado do nível de tensão de uma variável, o qual é denominado nível lógico. 
+                <p>A álgebra booleana tem, de fato, apenas três operações básicas: OR (OU), AND (E) e NOT (NÃO). </p>
+                <p>Essas operações básicas são denominadas operações lógicas. </p>
+                <p>Os circuitos digitais, denominados portas lógicas, podem ser construídos a partir de diodos, transistores e resistores interconectados de modo que a saída do circuito seja o resultado de uma operação lógica básica (OR, AND ou NOT)</P>
+            </section>
+
+
+
+        <article>
+            <section>
+                <h2>Tabela Verdade</h2>
+                <p>Uma tabela-verdade é uma técnica para descrever como a saída de um circuito lógico depende dos níveis lógicos presentes nas entradas do circuito.</p>
+                <p>Em outras palavras, a lógica do George Boole, como vimos, se forma por verdadeiros/falsos (1/0) que, quando combinados, formam saídas verdadeiras/falsas (1/0). Isso fica muito mais fácil de visualizar usando uma tabela, que chamamos de <strong>tabela-verdade</strong>.</p>
+                
+                <p>Vamos dar um exemplo prático voltando à regra da sua mãe: <em>"Você só vai brincar se terminar a lição <strong>E</strong> se não estiver chovendo"</em>.</p>
+                <p>Aqui, temos duas condições para olhar (as Entradas) e uma decisão final (a Saída):</p>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lição Terminada? (Entrada A)</th>
+                                <th>Tempo Firme / Sem Chuva? (Entrada B)</th>
+                                <th>Pode Brincar na Rua? (Saída)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>❌ Não (0)</td>
+                                <td>❌ Não (0) - Está chovendo</td>
+                                <td><span class="num-destaque">Não (0)</span></td>
+                            </tr>
+                            <tr>
+                                <td>❌ Não (0)</td>
+                                <td>✅ Sim (1) - Sol lá fora</td>
+                                <td><span class="num-destaque">Não (0)</span></td>
+                            </tr>
+                            <tr>
+                                <td>✅ Sim (1)</td>
+                                <td>❌ Não (0) - Está chovendo</td>
+                                <td><span class="num-destaque">Não (0)</span></td>
+                            </tr>
+                            <tr>
+                                <td>✅ Sim (1)</td>
+                                <td>✅ Sim (1) - Sol lá fora</td>
+                                <td><span class="num-destaque">SIM (1)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Viu que legal? A tabela-verdade mostra todas as combinações possíveis do que pode acontecer no dia. O computador faz exatamente essa mesma tabela para tomar decisões, mas usando eletricidade!</p>
+                <p>Dessa maneira, a tabela-verdade desse exemplo escrita de uma forma mais profissional ficaria:</p>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Saída Y</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>0</td>
+                                <td>0</td>
+                                <td><span class="num-destaque">0</span></td>
+                            </tr>
+                            <tr>
+                                <td>0</td>
+                                <td>1</td>
+                                <td><span class="num-destaque">0</span></td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>0</td>
+                                <td><span class="num-destaque">0</span></td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>1</td>
+                                <td><span class="num-destaque">1</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Na álgebra booleana e na análise de circuitos, essa estrutura exata que acabamos de construir pertence a um operador lógico muito famoso: a porta <strong>AND (E)</strong>. Ela possui uma regra matemática rígida: a saída só será 1 se <strong>todas</strong> as entradas forem iguais a 1.</p>                
+
+
+                <p>Podemos enxergar qualquer operador lógico como uma caixinha. Ela recebe estados nas suas entradas, processa tudo lá dentro e cospe um novo estado na saída:</p>
+
+                <!-- DIAGRAMA DO PROCESSADOR FEITO PURAMENTE EM HTML/CSS -->
+                <div class="diagrama-fluxo">
+                    
+                    <!-- Coluna das Entradas -->
+                    <div class="coluna-entradas">
+                        <div class="bloco-entrada azul-fofo">
+                            <span class="label-variavel">A</span>
+                            <span class="label-sub">Entrada 1</span>
+                            <div class="seta-direita azul-seta"></div>
+                        </div>
+                        <div class="bloco-entrada azul-fofo">
+                            <span class="label-variavel">B</span>
+                            <span class="label-sub">Entrada 2</span>
+                            <div class="seta-direita azul-seta"></div>
+                        </div>
+                    </div>
+
+                    <!-- O Processador Central -->
+                    <div class="caixa-processador">
+                        <div class="icone-engrenagem">⚙️</div>
+                        <h2>PROCESSADOR DE ESTADOS</h2>
+                    </div>
+
+                    <!-- Coluna da Saída -->
+                    <div class="coluna-saida">
+                        <div class="bloco-saida verde-fofo">
+                            <div class="seta-direita verde-seta"></div>
+                            <span class="label-variavel">Y</span>
+                            <span class="label-sub">Saída</span>
+                        </div>
+                    </div>
+
+                </div>            
+            </section>
+        </article>
+
+
+
+        <article>
+            <section>
+                <h2> Operadores</h2>
+                <p>Creio que seja o momento de eu abrir esse link com a aula de lógica. Não é obrigatório que você tenha noção de lógica na forma em que a matemática a aborda, mas é de bom tom observar essa outra abordagem para complemento.</p>
+                
+                <a href="logica_iezzi.html" class="card-link-aula">
+                    <div class="card-link-conteudo">
+                        <span class="icone-card">📘</span>
+                        <div>
+                            <h3>Complemento Acadêmico: Lógica Matemática</h3>
+                            <p>Veja como o livro Fundamentos da Matemática Elementar (Vol. 1) aborda esse mesmo assunto.</p>
+                        </div>
+                    </div>
+                    <span class="seta-card">➔</span>
+                </a>
+
+                <h3>1.OR (OU)</h3>
+                <p>Na matemática normal temos $+$, $-$, $\times$, $\div$, onde cada um tem uma função: o $+$ serve para juntar quantias, o $-$ para tirar uma quantia de outra, e assim por diante.</p>
+                <p>Na álgebra booleana não é diferente disso. Começaremos com o <strong>OR</strong>.</p>
+                <p>O OR serve para concatenar, juntar, somar, e qualquer outra palavra do tipo, como visto na noção de lógica matemática.</p>
+                <p>Se você não acessou e entendeu o link, ok, podemos continuar de qualquer maneira.</p>
+                
+                <p>O OR, para a álgebra booleana, diz:</p>
+                
+                <div class="bloco-regra-or">
+                    <p>🎯 <strong>Regra do OR:</strong> A saída vai ser 1 se pelo menos UMA das entradas for 1. Caso contrário, será 0.</p>
+                </div>
+
+                <p>Veja na tabela-verdade profissional do operador OR:</p>
+                
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Saída Y (A + B)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>0</td><td>1</td><td><span class="num-destaque">1</span></td></tr>
+                            <tr><td>1</td><td>0</td><td><span class="num-destaque">1</span></td></tr>
+                            <tr><td>1</td><td>1</td><td><span class="num-destaque">1</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>Exemplo prático:</strong> <em>"Eu vou para a praia se fizer sol OU se estiver nublado."</em></p>
+                <p>Veja que tanto faz: se tiver sol (verdadeiro) eu vou para a praia, se tiver nublado (verdadeiro) eu vou da mesma forma. A única condição que me faz ficar em casa (0) é se não fizer nem sol e nem nublado (0 e 0).</p>
+                
+                <p>Dessa forma, se jogarmos duas entradas no nosso processador e configurarmos a máquina com a lógica <strong>OR</strong>, a saída começará em 0 e mudará para 1 assim que encontrar qualquer valor 1 em uma das entradas.</p>
+                
+                <p>Faça o teste você mesmo mudando os estados das chaves abaixo:</p>
+
+
+                
+                <div class="diagrama-fluxo">
+                    
+                    <div class="coluna-entradas">
+                        <div class="bloco-entrada azul-fofo">
+                            <select id="entradaA" class="seletor-bit">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <span class="label-sub">Entrada A</span>
+                            <div class="seta-direita"></div>
+                        </div>
+                        
+                        <div class="bloco-entrada azul-fofo">
+                            <select id="entradaB" class="seletor-bit">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <span class="label-sub">Entrada B</span>
+                            <div class="seta-direita"></div>
+                        </div>
+                    </div>
+
+                    <div class="caixa-processador">
+                        <div class="icone-engrenagem">⚙️</div>
+                        <h2>PROCESSADOR DE ESTADOS: OR</h2>
+                    </div>
+
+                    <div class="coluna-saida">
+                        <div class="bloco-saida verde-fofo">
+                            <div class="seta-esquerda-saida"></div>
+                            <div class="seta-direita verde-seta"></div>
+                            <span id="resultadoY" class="label-variavel">0</span>
+                            <span class="label-sub">Saída Y</span>
+                        </div>
+                    </div> 
+
+                </div>
+            </section>
+
+            
+
+
+
+
+
+            <section>
+                <h3>2.AND (E)</h3>
+                <p>O AND serve para separar, subtrair, e qualquer outra palavra do tipo, como visto na noção de lógica matemática.</p>
+                <p>Se você não acessou e entendeu o link, ok, podemos continuar de qualquer maneira.</p>
+                
+                <p>O AND, para a álgebra booleana, diz:</p>
+                
+                <div class="bloco-regra-or">
+                    <p>🎯 <strong>Regra do AND:</strong> A saída vai ser 1 se AS DUAS entradas for 1. Caso contrário, será 0.</p>
+                </div>
+
+                <p>Veja na tabela-verdade profissional do operador AND:</p>
+                
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Saída Y (A * B)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>0</td><td>1</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>1</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>1</td><td>1</td><td><span class="num-destaque">1</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>Exemplo prático:</strong> <em>"Eu vou para a praia se tiver sol E tiver vazia."</em></p>
+                <p>Veja que precisa ser os dois: precisa ter o sol, e tambem esta vazia. Só uma dessas não vale, precisa ser as duas.</p>
+                
+                <p>Dessa forma, se jogarmos duas entradas no nosso processador e configurarmos a máquina com a lógica <strong>AND</strong>, a saída começará em 0 e mudará para 1 APENAS quando encontrar todos os valores 1 nas entradas.</p>
+                
+                <p>Faça o teste você mesmo mudando os estados das chaves abaixo:</p>
+
+
+                
+                <div class="diagrama-fluxo">
+                    
+                    <div class="coluna-entradas">
+                        <div class="bloco-entrada azul-fofo">
+                            <select id="entradaA2" class="seletor-bit">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <span class="label-sub">Entrada A</span>
+                            <div class="seta-direita"></div>
+                        </div>
+                        
+                        <div class="bloco-entrada azul-fofo">
+                            <select id="entradaB2" class="seletor-bit">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <span class="label-sub">Entrada B</span>
+                            <div class="seta-direita"></div>
+                        </div>
+                    </div>
+
+                    <div class="caixa-processador">
+                        <div class="icone-engrenagem">⚙️</div>
+                        <h2>PROCESSADOR DE ESTADOS: AND</h2>
+                    </div>
+
+                    <div class="coluna-saida">
+                        <div class="bloco-saida verde-fofo">
+                            <div class="seta-esquerda-saida"></div>
+                            <div class="seta-direita verde-seta"></div>
+                            <span id="resultadoY2" class="label-variavel">0</span>
+                            <span class="label-sub">Saída Y</span>
+                        </div>
+                    </div> 
+
+                </div>
+            </section>
+
+
+
+             <section>
+                <h3>3.NOT (NÃO)</h3>
+                <p>O NOT serve para NEGAR algo, transformar no oposto, e qualquer outra palavra do tipo, como visto na noção de lógica matemática.</p>
+                <p>Se você não acessou e entendeu o link, ok, podemos continuar de qualquer maneira.</p>
+                
+                <p>O NOT, para a álgebra booleana, diz:</p>
+                
+                <div class="bloco-regra-or">
+                    <p>🎯 <strong>Regra do NOT:</strong> A saída vai ser 1 se a entradas for 0. E 0 se a entrada dor 1.</p>
+                </div>
+
+                <p>Veja na tabela-verdade profissional do operador NOT:</p>
+                
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entrada UNICA</th>
+                                <th>Saída</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><span class="num-destaque">1</span></td></tr>
+                            <tr><td>1</td><span class="num-destaque">0</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>Exemplo prático:</strong> <em>"Eu VOU PARA A PRAIA -> Colocando o NOT, eu nego isso, ficando EU NÃO VOU PARA A PRAIA"</em></p>
+                <p><strong>Exemplo prático:</strong> <em>"Eu NÃO VOU PARA A PRAIA -> Colocando o NOT, eu nego isso, ficando EU VOU PARA A PRAIA"</em></p>                
+                <p>Veja que é sempre o oposoto.</p>
+                
+                <p>Dessa forma, se jogarmos uma entradas no nosso processador e configurarmos a máquina com a lógica <strong>NOT</strong>, a saída começará em 0 e mudará para 1, se começar em  1 vai para 0 nas entradas.</p>
+                
+                <p>Faça o teste você mesmo mudando os estados das chaves abaixo:</p>
+
+
+                
+                <div class="diagrama-fluxo">
+                    
+                    <div class="coluna-entradas">
+                        <div class="bloco-entrada azul-fofo">
+                            <select id="entradaUnica" class="seletor-bit">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <span class="label-sub">Entrada A(unica)</span>
+                            <div class="seta-direita"></div>
+                        </div>
+                    </div>
+
+                    <div class="caixa-processador">
+                        <div class="icone-engrenagem">⚙️</div>
+                        <h2>PROCESSADOR DE ESTADOS: NOT</h2>
+                    </div>
+
+                    <div class="coluna-saida">
+                        <div class="bloco-saida verde-fofo">
+                            <div class="seta-esquerda-saida"></div>
+                            <div class="seta-direita verde-seta"></div>
+                            <span id="resultadoY3" class="label-variavel">1</span>
+                            <span class="label-sub">Saída Y</span>
+                        </div>
+                    </div> 
+
+                </div>
+            </section>
+
+            <section>
+                <h3>4.Simbolo do Operadores</h3>
+                <p>Alem dos simbolos visto em noção de logica, para nossa materia devemos identificar os sibolos que serão apresentado</p>
+                <p>Para o OR:</p>
+                //simbolo, Imagem
+                <p>Para o And:</p>
+                //simbolo, Imagem
+                <p>Para o Not:</p>
+                //simbolo, Imagem
+                <p>Podemos pensar agora que nossa maquina de processar entradas terá uma forma especifica para cada operador logico</p>
+            </section>
+
+
+            <section>
+                <h3>5.Mais sobre o NOT</h3>
+                <p>Vimos ele sendo usado para uma entrada, mas a ideia de inverter estados pode ser aplicada de formas diferentes</p>
+                <p>O not pode ser aplicado a entradas ou saidas de um circuito logico, veja o exemplo: </p>
+                <p>Aplicado a uma entrada and, vamos determinar que B, por motivo ne um, deve receber um not:</p>
+                <p>Na primeira coluna temos o A normal, na segunda o B normal, então negamos ele na terceira, na saida teremos o A E B'(negado), não olhamos para o B normal então, pois não é ela que esta sendo relacionada aqui</p>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Entrada B'(negada)</th>
+                                <th>Saída Y (A * B')</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>0</td><td>1</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>0</td><td>1</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>1</td><td>0</td><td>1</td><td><span class="num-destaque">1</span></td></tr>
+                            <tr><td>1</td><td>1</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Ok, podemos negar as duas entradas, na tabea fizemos A normal, B normal, depois negamos A, e negamos B, então a saida é a relação das duas colunas negadas, não das duas primeiras</p>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Entrada A'(negada)</th>
+                                <th>Entrada B'(negada)</th>
+                                <th>Saída Y (A' * B')</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>0</td><td>1</td><td>1</td><td><span class="num-destaque">1</span></td></tr>
+                            <tr><td>0</td><td>1</td><td>1</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>1</td><td>0</td><td>0</td><td>1</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>1</td><td>1</td><td>0</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Podemos tambem negar a saida, na tabela fizemos A normal, B normal, depois pegamos o resuldado dessa relação que esta na terceira coluna, e por fim, esse resultado foi negado </p>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Saída Y (A * B)</th>
+                                <th>Saída Y (A * B)'</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>0</td><td><span class="num-destaque">0</span></td><td><span class="num-destaque">1</span></td></tr>
+                            <tr><td>0</td><td>1</td><td><span class="num-destaque">0</span></td><td><span class="num-destaque">1</span></td></tr>
+                            <tr><td>1</td><td>0</td><td><span class="num-destaque">0</span></td><td><span class="num-destaque">1</span></td></tr>
+                            <tr><td>1</td><td>1</td><td><span class="num-destaque">1</span></td><td><span class="num-destaque">0</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bloco-regra-or">
+                    <p>💡 <strong>Nota Importante:</strong> Para negar uma única entrada, colocamos o apóstrofo (<code>'</code>) — que representa o NOT — logo ao lado dela (ex: <code>B'</code>). Agora, se queremos negar a saída de uma relação inteira, colocamos o apóstrofo depois dos parênteses: <code>(A * B)'</code>.</p>
+                    <p style="margin-top: 10px;">Isso acontece pela <strong>regra de precedência</strong>! Assim como na matemática tradicional, os parênteses definem quem será resolvido primeiro.</p>
+                </div>
+
+            </section>
+        </article>
+
+
+        <article>
+            <section>
+                <h3>Contrução na tabela verdade</h3>
+                <p>Para a contrução da tabela verdade. Se ainda não leu aula do link acima, baseado no Iezzi, vamos ver agora.</p>
+                <p>Na aula vimos para diversos caso de exemplos reais. Aqui não sera necessario por enquanto.</p>
+                <p>Ficaremos bem vendo a contrução da AND e OR </p>
+                <p> Primeiro: Sabemos que vamos relacionar as enntradas de formas diferentes, por exemplo, se a entrada A foi 0, e a B for 1, qual sera a saida? Para acharmos todas as possibilidades de relação, temos que acha a ordem. Aqui temos um ordem de 2 elevado a n. Oque significa:</p>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NUMERO DE ENTRADAS</th>
+                                <th>POSSIBILIDADES</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0 (2 elevado a 0 = 1)</td><td><span class="num-destaque">1</span></td></tr>
+                            <tr><td>1 (2 elevado a 1 = 2)</td><td><span class="num-destaque">2</span></td></tr>
+                            <tr><td>2 (2 elevado a 2 = 4)</td><td><span class="num-destaque">4</span></td></tr>
+                            <tr><td>3 (2 elevado a 3 = 8)</td><td><span class="num-destaque">8</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <p>Dessa forma, essa possibilidade tambem sera o numero de linhas de relação da tabela, então primeiro escrevemos o nome das entradas e da saida:</p>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Saida Y</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+
+                <p>Agora sim colocamos a linhas de acordo com as entradas, aqui temos 3 entradas (2 elevado a 3 = 8), então 8 possibilidas (8 linhas)</p>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>LINHAS</th>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Entrada C</th>
+                                <th>Saida Y</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td></tr>
+                            <tr><td>2</td></tr>
+                            <tr><td>3</td></tr>
+                            <tr><td>4</td></tr>
+                            <tr><td>5</td></tr>
+                            <tr><td>6</td></tr>
+                            <tr><td>7</td></tr>
+                            <tr><td>8</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>A primeira coluna  escreveremos uma sequencia de 0 e 1 (padrão para toda tabela, alguem a  muito tempo atras descobriu que isso cobria todas as possibilidades)</p>
+                <p>Coloque metade da coluna 0, e a outra metade 1</p>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>LINHAS</th>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Entrada C</th>
+                                <th>Saida Y</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>0</td></tr>
+                            <tr><td>2</td><td>0</td></tr>
+                            <tr><td>3</td><td>0</td></tr>
+                            <tr><td>4</td><td>0</td></tr>
+                            <tr><td>5</td><td>1</td></tr>
+                            <tr><td>6</td><td>1</td></tr>
+                            <tr><td>7</td><td>1</td></tr>
+                            <tr><td>8</td><td>1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <p>A segunda coluna  escreveremos uma sequencia de 0 e 1 (padrão para toda tabela, alguem a  muito tempo atras descobriu que isso cobria todas as possibilidades)</p>
+                <p>Note que na coluna 1 (entrada A), tinha 4 zeros, então a dessa tera 2, e alternará com o 1 de dois em dois</p>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>LINHAS</th>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Entrada C</th>
+                                <th>Saida Y</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>0</td><td>0</td></tr>
+                            <tr><td>2</td><td>0</td><td>0</td></tr>
+                            <tr><td>3</td><td>0</td><td>1</td></tr>
+                            <tr><td>4</td><td>0</td><td>1</td></tr>
+                            <tr><td>5</td><td>1</td><td>0</td></tr>
+                            <tr><td>6</td><td>1</td><td>0</td></tr>
+                            <tr><td>7</td><td>1</td><td>1</td></tr>
+                            <tr><td>8</td><td>1</td><td>1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <p>Note que agora na coluna 2 (entrada B), tem 2 zeros, então a dessa tera 1, e alternará com o 1 de 1 em 1</p>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>LINHAS</th>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Entrada C</th>
+                                <th>Saida Y</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+                            <tr><td>2</td><td>0</td><td>0</td><td>1</td></tr>
+                            <tr><td>3</td><td>0</td><td>1</td><td>0</td></tr>
+                            <tr><td>4</td><td>0</td><td>1</td><td>1</td></tr>
+                            <tr><td>5</td><td>1</td><td>0</td><td>0</td></tr>
+                            <tr><td>6</td><td>1</td><td>0</td><td>1</td></tr>
+                            <tr><td>7</td><td>1</td><td>1</td><td>0</td></tr>
+                            <tr><td>8</td><td>1</td><td>1</td><td>1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+
+                <p>Agora temos as saidas, voce pode ir relacionando um por vez, assim na primeira coluna 0 e 0 e 0 dará 0.</p>
+                <p>Mas podemos tambem pensar: É uma AND, oque significa que será 1 APENAS quando TODAS forem 1, que aontece apenas n ultima linha, portanto podemos colocar todas sendo 0, a não ser ela.</p>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>LINHAS</th>
+                                <th>Entrada A</th>
+                                <th>Entrada B</th>
+                                <th>Entrada C</th>
+                                <th>Saida Y</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>0</td><td>0</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>2</td><td>0</td><td>0</td><td>1</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>3</td><td>0</td><td>1</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>4</td><td>0</td><td>1</td><td>1</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>5</td><td>1</td><td>0</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>6</td><td>1</td><td>0</td><td>1</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>7</td><td>1</td><td>1</td><td>0</td><td><span class="num-destaque">0</span></td></tr>
+                            <tr><td>8</td><td>1</td><td>1</td><td>1</td><td><span class="num-destaque">1</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Ok, agora faremos juntos a da OR:</p>
+                <p>Veja que queremos uma padrão, sem nem uma regra especial, para isso as entradas sempre segue o mesma forma.</p>
+                <p>Primeiro: Queremos OR com 4 entradas. Dessa forma: 2 elvado a 4, oque resulta 16 possibilidades (16 linha)</p>
+
+
+               
+                <div class="tabela-verdade">
+                    <div class="cabecalho-tabela">
+                        <span class="titulo-coluna">A</span>
+                        <span class="titulo-coluna">B</span>
+                        <span class="titulo-coluna">C</span>
+                        <span class="titulo-coluna">SAÍDA</span>
+                    </div>
+
+                    <div class="linha-valores">
+                        <div class="grupo-entradas">
+                            <span class="numero-linha">1</span>
+                            <select id="linha1-A" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha1-B" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha1-C" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        <div class="grupo-saida">
+                            <select id="linha1-saida" class="seletor-saida-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="linha-valores">
+                        <div class="grupo-entradas">
+                            <span class="numero-linha">2</span>
+                            <select id="linha2-A" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha2-B" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha2-C" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        <div class="grupo-saida">
+                            <select id="linha2-saida" class="seletor-saida-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="linha-valores">
+                        <div class="grupo-entradas">
+                            <span class="numero-linha">3</span>
+                            <select id="linha3-A" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha3-B" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha3-C" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        <div class="grupo-saida">
+                            <select id="linha3-saida" class="seletor-saida-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="linha-valores">
+                        <div class="grupo-entradas">
+                            <span class="numero-linha">4</span>
+                            <select id="linha4-A" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha4-B" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha4-C" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        <div class="grupo-saida">
+                            <select id="linha4-saida" class="seletor-saida-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="linha-valores">
+                        <div class="grupo-entradas">
+                            <span class="numero-linha">5</span>
+                            <select id="linha5-A" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha5-B" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha5-C" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        <div class="grupo-saida">
+                            <select id="linha5-saida" class="seletor-saida-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="linha-valores">
+                        <div class="grupo-entradas">
+                            <span class="numero-linha">6</span>
+                            <select id="linha6-A" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha6-B" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha6-C" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        <div class="grupo-saida">
+                            <select id="linha6-saida" class="seletor-saida-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="linha-valores">
+                        <div class="grupo-entradas">
+                            <span class="numero-linha">7</span>
+                            <select id="linha7-A" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha7-B" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha7-C" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        <div class="grupo-saida">
+                            <select id="linha7-saida" class="seletor-saida-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="linha-valores">
+                        <div class="grupo-entradas">
+                            <span class="numero-linha">8</span>
+                            <select id="linha8-A" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha8-B" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                            <select id="linha8-C" class="seletor-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        <div class="grupo-saida">
+                            <select id="linha8-saida" class="seletor-saida-tabela">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </article>
+
+
+        <article>
+            <section>
+                <h3>MENU:</h3>
+                
+                <div class="container-cards">
+    
+                    <a href="card1_aula3.html" class="link-card">
+                        <div class="card-opcao">
+                            <div class="card-icone">🤖</div>
+                            <p class="card-texto">Tabelas-Verdades automáticas (escolha o número de entradas e o operador e veja como ela seria)</p>
+                        </div>
+                    </a>
+
+                    <a href="card2_aula3.html" class="link-card">
+                        <div class="card-opcao">
+                            <div class="card-icone">🎯</div>
+                            <p class="card-texto">Faça sua própria tabela verdade com indicador de erro</p>
+                        </div>
+                    </a>
+
+                    <a href="card3_aula3.html" class="link-card">
+                        <div class="card-opcao">
+                            <div class="card-icone">🧠</div>
+                            <p class="card-texto">Faça sua própria tabela verdade sem indicador de erro</p>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+        </article>
+
+
+
+
+
+        
+        <article>
+            <section>
+                <div>
+                    <p>Casos praticos dos operadores logicos</p>
+                </div>
+            </section>
+        </article>
+
+        <article>
+            <section>
+                <div>
+                    <p>Exercicios</p>
+                </div>
+            </section>
+        </article>
+
+        <article>
+            <section>
+                <div>
+                    <p>Forma de Onda:Teoria e alguma interatividade</p>
+                </div>
+            </section>
+        </article>
+
+        
+
+        
+        <script src="aula3.js"></script>
+
+        </main>
+    </div>
+
+
+</body>
+</html>

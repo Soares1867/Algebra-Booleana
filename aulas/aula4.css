@@ -1,0 +1,374 @@
+
+/*Estetiva da pagina*/
+body {
+    background-color: #f4f4f9; /* Cor das faixas laterais */
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    letter-spacing: 0.05em; /* Ajusta o espacinho entre as letras */
+    line-height: 1.6;        /* Deixa o espaçamento entre as linhas confortável como o da extensão */
+
+
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background-color: #f4f1ea;
+    min-height: calc(100vh - 80px); /* Subtrai o padding do topo e da base */
+    box-sizing: border-box; /* Garante que o padding seja calculado dentro da largura/altura */
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    font-style: italic;
+    color: #666; /* Uma cor ligeiramente mais suave para o texto alternativo */
+    background-color: #e8e5dd; /* Um fundo sutil para emoldurar o texto alternativo */
+    padding: 15px;
+    border-radius: 4px;
+}
+
+
+h1, h2, h3 {
+    color: #111; /* Um pouco mais escuro para excelente contraste */
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+
+
+
+
+
+
+
+
+/*desine da caixa de processador de estados*/
+/* Container Geral do Diagrama */
+.diagrama-fluxo2 {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap: 20px;
+    margin: 40px auto;
+    padding: 20px;
+    max-width: 900px;
+    font-family: 'Poppins', 'Montserrat', sans-serif;
+}
+
+/* Colunas do Fluxo */
+.coluna-entradas2 {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+/* Blocos de Entrada e Saída */
+.bloco-entrada2 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 75px;
+    border-radius: 18px;
+    border: 3px solid #111111;
+    box-shadow: 0 5px 0px #111111;
+}
+
+
+.bloco-saida2 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 100px;
+    border-radius: 28px;
+    border: 4px solid #111111;
+    box-shadow: 0 8px 0px #111111; /* Sombra estilo sticker de desenho */
+    padding: 15px;
+    text-align: center;
+    transform: translateY(60px);
+}
+
+
+.azul-fofo2 { background-color: #bbdefb; } /* Azul pastel amigável */
+.verde-fofo2 { background-color: #fff9c4; } /* Verde pastel amigável */
+
+/* Textos dentro dos blocos */
+.label-variavel2 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #111111;
+    line-height: 1;
+}
+
+.label-sub2 {
+    font-size: 11px;
+    font-weight: 600;
+    color: #555555;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* A Caixinha Central do Processador */
+.caixa-processador3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 100px;
+    background-color: #fff9c4; /* Amarelo giz/pastel fofinho */
+    border: 4px solid #111111;
+    border-radius: 28px; /* Cantos bem redondos e infantis */
+    box-shadow: 0 8px 0px #111111; /* Sombra estilo sticker de desenho */
+    padding: 15px;
+    text-align: center;
+    position: relative;
+}
+
+.caixa-processador2 h2 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #111111;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.caixa-processador3 h2 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #111111;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.icone-engrenagem2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    animation: girar 8s linear infinite; /* Engrenagem rodando de leve */
+}
+
+
+.icone-engrenagem3 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    animation: girar 8s linear infinite; /* Engrenagem rodando de leve */
+}
+
+
+/* Animação charmosa para a engrenagem */
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- SETAS DE FLUXO EM CSS PURO --- */
+.seta-direita2 {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    
+}
+
+/* Seta saindo das entradas */
+.bloco-entrada2 .seta-direita2 {
+    right: -23px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 15px solid #111111;
+}
+
+/* Seta chegando na saída */
+.bloco-saida2 .seta-direita2 {
+    left: -23px;
+    top: 50%;
+    transform: translateY(-23px);
+    border-left: 15px solid #111111;
+    
+}
+
+
+
+
+.bloco-saida3 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 75px;
+    border-radius: 18px;
+    border: 3px solid #111111;
+    box-shadow: 0 5px 0px #111111;
+    transform: translateY(70px);
+    
+}
+.verde-fofo3 { background-color: #c8e6c9; } /* Verde pastel amigável */
+
+
+.seta-direita3 {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    
+}
+
+
+/* Textos dentro dos blocos */
+.label-variavel3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #111111;
+    line-height: 1;
+}
+
+.label-sub3 {
+    font-size: 11px;
+    font-weight: 600;
+    color: #555555;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Seta chegando na saída */
+.bloco-saida3 .seta-direita3 {
+    left: -23px;
+    top: 50%;
+    transform: translateY(0px);
+    border-left: 15px solid #111111;
+}
+
+
+
+
+/*desine da caixa de processador de estados*/
+/* Container Geral do Diagrama */
+.diagrama-fluxo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px auto;
+    padding: 20px;
+    max-width: 700px;
+    font-family: 'Poppins', 'Montserrat', sans-serif;
+}
+
+/* Colunas do Fluxo */
+.coluna-entradas {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Blocos de Entrada e Saída */
+.bloco-entrada, .bloco-saida {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 75px;
+    border-radius: 18px;
+    border: 3px solid #111111;
+    box-shadow: 0 5px 0px #111111;
+}
+
+.azul-fofo { background-color: #bbdefb; } /* Azul pastel amigável */
+.verde-fofo { background-color: #c8e6c9; } /* Verde pastel amigável */
+
+/* Textos dentro dos blocos */
+.label-variavel {
+    font-size: 15px;
+    font-weight: 800;
+    color: #111111;
+    line-height: 1;
+}
+
+.label-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: #555555;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* A Caixinha Central do Processador */
+.caixa-processador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    height: 140px;
+    background-color: #fff9c4; /* Amarelo giz/pastel fofinho */
+    border: 4px solid #111111;
+    border-radius: 28px; /* Cantos bem redondos e infantis */
+    box-shadow: 0 8px 0px #111111; /* Sombra estilo sticker de desenho */
+    padding: 15px;
+    text-align: center;
+    position: relative;
+}
+
+.caixa-processador h2 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #111111;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.icone-engrenagem {
+    font-size: 32px;
+    margin-bottom: 8px;
+    animation: girar 8s linear infinite; /* Engrenagem rodando de leve */
+}
+
+/* Animação charmosa para a engrenagem */
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- SETAS DE FLUXO EM CSS PURO --- */
+.seta-direita {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+}
+
+/* Seta saindo das entradas */
+.bloco-entrada .seta-direita {
+    right: -23px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 15px solid #111111;
+}
+
+/* Seta chegando na saída */
+.bloco-saida .seta-direita {
+    left: -23px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 15px solid #111111;
+}
+

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Tabela Verdade Dinâmica</title>
+    <link rel="stylesheet" href="card1_aula3.css">
+</head>
+<body>
+
+    <article>
+        <section class="configurador-tabela">
+            <h3>Gerador Automático de Tabela-Verdade</h3>
+            
+            <div class="controles-gerador">
+                <div class="campo-controle">
+                    <label for="select-operador">Operador:</label>
+                    <select id="select-operador">
+                        <option value="AND">AND (E)</option>
+                        <option value="OR" selected>OR (OU)</option>
+                        <option value="NOT">NOT (NÃO)</option>
+                    </select>
+                </div>
+
+                <div class="campo-controle">
+                    <label for="select-entradas">Entradas:</label>
+                    <select id="select-entradas">
+                        <option value="2">2 Entradas (A, B)</option>
+                        <option value="3" selected>3 Entradas (A, B, C)</option>
+                        <option value="4">4 Entradas (A, B, C, D)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="container-tabela"></div>
+        </section>
+    </article>
+
+    <script src="card1_aula3.js"></script>
+</body>
+</html>

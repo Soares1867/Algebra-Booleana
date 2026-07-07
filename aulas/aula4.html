@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 4: Circuitos com mais de um operador logico</title>
+    <link rel="stylesheet" href="aula4.css">
+</head>
+
+
+<body>
+<div class="container">
+    <header>
+        <a href="../index.html" class="btn-voltar">⬅ Voltar ao Menu de Aulas</a>
+    </header>
+    
+    <main>
+        <article>
+            <h1>Aula 4: Circuitos com mais de um operador lógico</h1>
+            <p class="subtitulo">Base teórica: Tocci - Sistemas Digitais</p>
+            
+            <section>
+                <h2>Revisão</h2>
+                <p>Até aqui, vimos que a lógica digital trabalha com dois estados de representação: <strong>1 (verdadeiro)</strong> e <strong>0 (falso)</strong>.</p>
+                <p>Assim como na álgebra convencional usamos operadores como <code>+</code>, <code>-</code>, <code>*</code> e <code>/</code>, na Álgebra Booleana utilizamos operadores lógicos como <strong>AND</strong>, <strong>OR</strong> e <strong>NOT</strong>.</p>
+                <p>Para analisar esses estados, usamos a <strong>Tabela Verdade</strong>: uma técnica visual poderosa onde mapeamos todas as combinações de entrada possíveis e as saídas que elas produzem.</p>
+                
+                <h3>Relembrando os Operadores:</h3>
+                <ul>
+                    <li><strong>OR (OU):</strong> A saída será 1 se pelo menos uma entrada for 1.</li>
+                    <li><strong>AND (E):</strong> A saída será 0 se pelo menos uma entrada for 0.</li>
+                    <li><strong>NOT (NÃO):</strong> Inverte o sinal (o que era 0 vira 1, e o que era 1 vira 0).</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Misturando Portas Lógicas</h2>
+                <p>Agora vem a grande questão: <em>É possível misturar essas portas lógicas, criando um circuito com operadores diferentes trabalhando juntos?</em></p>
+                <p>A resposta é <strong>sim</strong>! Como você já deve ter reparado, o NOT quase sempre aparece jogando em dupla com outros operadores. Mas para combiná-los sem errar, precisamos primeiro relembrar uma regra clássica da matemática: a <strong>regra de precedência</strong>.</p>                
+            </section>
+
+            <section>
+                <h2>Ordem de Precedência</h2>
+                <p>Se você tivesse que calcular a expressão abaixo, qual seria o jeito correto?</p>
+                
+                <div class="exemplo-precedencia">
+                    <div class="precedencia-errada">
+                        <span>❌ Forma Errada:</span>
+                        <code>7 + 3 * 2</code><br>
+                        <code>10 * 2</code><br>
+                        <code><strong>20</strong></code>
+                    </div>
+                    <br>
+                    <div class="precedencia-correta">
+                        <span>✅ Forma Correta:</span>
+                        <code>7 + 3 * 2</code><br>
+                        <code>7 + 6</code><br>
+                        <code><strong>13</strong></code>
+                    </div>
+                </div>
+
+                <p>Na matemática convencional, o resultado correto é 13 porque a multiplicação tem prioridade sobre a adição. Existe uma hierarquia rigorosa de quem deve ser resolvido primeiro:</p>
+                <ol>
+                    <li>1º Símbolos de agrupamento: <code>( )</code>, depois <code>[ ]</code>, e por fim <code>{ }</code></li>
+                    <li>2º Potenciação e Radiciação (<code>^</code>, <code>√</code>)</li>
+                    <li>3º Multiplicação e Divisão (<code>*</code>, <code>/</code>)</li>
+                    <li>4º Adição e Subtração (<code>+</code>, <code>-</code>)</li>
+                </ol>
+
+                <p>Para a Álgebra Booleana, a lógica é exatamente a mesma! Também temos uma regra de precedência para saber qual porta lógica processa os dados primeiro:</p>
+                
+                <table class="tabela-precedencia">
+                    <thead>
+                        <tr>
+                            <th>Prioridade</th>
+                            <th>Operador Booleano</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1º</td><td>Parênteses <code>( )</code></td></tr>
+                        <tr><td>2º</td><td>NOT (Inversão)</td></tr>
+                        <tr><td>3º</td><td>AND (Multiplicação lógica)</td></tr>
+                        <tr><td>4º</td><td>OR (Adição lógica)</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Aplicando a Lógica no Dia a Dia</h2>
+                <p>Imagine a seguinte situação: <em>"Eu vou para a praia se estiver sol, OU se eu acordar cedo E estiver disposta."</em></p>
+                <p>Temos 3 hipóteses (variáveis) e 2 operações. Olhando para a nossa regra de precedência, qual operação devemos processar primeiro? O <strong>E (AND)</strong>!</p>
+                
+                <p>Vamos analisar um cenário real: Suponha que <strong>acordei cedo (1)</strong>, mas <strong>não estou disposta (0)</strong>. Analisando essa primeira parte da frase:</p>
+                <p class="codigo-linha"><code>1 AND 0 = 0</code></p>
+                
+                <!-- DIAGRAMA DO PROCESSADOR FEITO PURAMENTE EM HTML/CSS -->
+                <div class="diagrama-fluxo">
+                    
+                    <!-- Coluna das Entradas -->
+                    <div class="coluna-entradas">
+                        <div class="bloco-entrada azul-fofo">
+                            <span class="label-variavel">1</span>
+                            <span class="label-sub">Entrada 1</span>
+                            <div class="seta-direita azul-seta"></div>
+                        </div>
+                        <div class="bloco-entrada azul-fofo">
+                            <span class="label-variavel">0</span>
+                            <span class="label-sub">Entrada 2</span>
+                            <div class="seta-direita azul-seta"></div>
+                        </div>
+                    </div>
+
+                    <!-- O Processador Central -->
+                    <div class="caixa-processador">
+                        <div class="icone-engrenagem">⚙️</div>
+                        <h2>PROCESSADOR DE ESTADOS</h2>
+                    </div>
+
+                    <!-- Coluna da Saída -->
+                    <div class="coluna-saida">
+                        <div class="bloco-saida verde-fofo">
+                            <div class="seta-direita verde-seta"></div>
+                            <span class="label-variavel">0</span>
+                            <span class="label-sub">Saída</span>
+                        </div>
+                    </div>
+
+                </div> 
+
+                <p>Agora pegamos o resto da frase: <em>"Se estiver sol OU [resultado anterior]"</em>. Imaginando que <strong>está sol (1)</strong>, juntamos os valores:</p>
+                <p class="codigo-linha"><code>1 OR 0 = 1</code></p>
+
+                <!-- DIAGRAMA DO PROCESSADOR FEITO PURAMENTE EM HTML/CSS -->
+                <div class="diagrama-fluxo">
+                    
+                    <!-- Coluna das Entradas -->
+                    <div class="coluna-entradas">
+                        <div class="bloco-entrada azul-fofo">
+                            <span class="label-variavel">1</span>
+                            <span class="label-sub">Entrada 1</span>
+                            <div class="seta-direita azul-seta"></div>
+                        </div>
+                        <div class="bloco-entrada azul-fofo">
+                            <span class="label-variavel">SAIDA ANTERIOR (0)</span>
+                            <span class="label-sub">Entrada 2</span>
+                            <div class="seta-direita azul-seta"></div>
+                        </div>
+                    </div>
+
+                    <!-- O Processador Central -->
+                    <div class="caixa-processador">
+                        <div class="icone-engrenagem">⚙️</div>
+                        <h2>PROCESSADOR DE ESTADOS</h2>
+                    </div>
+
+                    <!-- Coluna da Saída -->
+                    <div class="coluna-saida">
+                        <div class="bloco-saida verde-fofo">
+                            <div class="seta-direita verde-seta"></div>
+                            <span class="label-variavel">1</span>
+                            <span class="label-sub">Saída</span>
+                        </div>
+                    </div>
+
+                </div> 
+
+
+
+                
+                <p>Resultado final: <strong>1</strong>. Você vai para a praia!</p>
+                
+
+                <p>Poderiamos montar essa maquina de processamento assim:</p>
+
+
+
+                //
+                <!-- DIAGRAMA DO PROCESSADOR FEITO PURAMENTE EM HTML/CSS -->
+                <div class="diagrama-fluxo2">
+                    
+                    <!-- Coluna das Entradas -->
+                    <div class="coluna-entradas2">
+                        <div class="bloco-entrada2 azul-fofo2">
+                            <span class="label-variavel2">A</span>
+                            <span class="label-sub2">Entrada 1</span>
+                            <div class="seta-direita2 azul-seta2"></div>
+                        </div>
+                        <div class="bloco-entrada2 azul-fofo2">
+                            <span class="label-variavel2">B</span>
+                            <span class="label-sub2">Entrada 2</span>
+                            <div class="seta-direita2 azul-seta2"></div>
+                        </div>
+                        <div class="bloco-entrada2 azul-fofo2">
+                            <span class="label-variavel2">C</span>
+                            <span class="label-sub2">Entrada 3</span>
+                            <div class="seta-direita2 azul-seta2"></div>
+                        </div>
+                    </div>
+
+                    <!-- O Processador Central -->
+                    <div class="caixa-processador3">
+                        <div class="icone-engrenagem3">⚙️</div>
+                        <h2>PROCESSADOR DE ESTADOS</h2>
+                    </div>
+
+                    
+                    <!-- Coluna da Saída -->
+                    <div class="coluna-saida2">
+                        <div class="bloco-saida2 verde-fofo2">
+                            <div class="seta-direita2 verde-seta2"></div>
+                            <div class="caixa-processador2">
+                                <div class="icone-engrenagem2">⚙️</div>
+                                <h2>PROCESSADOR DE ESTADOS</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="coluna-saida3">
+                        <div class="bloco-saida3 verde-fofo3">
+                            <div class="seta-direita3 verde-seta3"></div>
+                            <span class="label-variavel3">1</span>
+                            <span class="label-sub3">Saída</span>
+                        </div>
+                    </div>
+
+                </div> 
+
+
+
+                <hr>
+
+
+
+
+
+
+
+                <p>Agora, imagine que uma pessoa te dá apenas a expressão puramente matemática dessa decisão: <code>0 + 1 * 0</code>. Qual seria o seu veredito?</p>
+                <p>Pela regra de precedência, resolvemos o <code>1 * 0</code> (AND) primeiro. Como no AND basta ter um único zero para derrubar a saída, essa parte dá <code>0</code>. A expressão vira <code>0 + 0</code>.</p>
+                <p>No OR (<code>+</code>), se todas as entradas forem zero, a saída é <code>0</code>. Então você responde para a pessoa: <strong>"O resultado deu 0"</strong>. E ela conclui: <em>"Ok, não vou para a praia"</em>.</p>
+                <p>Viu que incrível? Usamos expressões matemáticas e circuitos lógicos para tomar decisões exatas o tempo todo!</p>
+            </section>
+        </article>
+
+       <article>
+            <section>
+                <h2>Na tabela verdade</h2>
+                <p>Quando misturamos operadores em circuitos maiores, tentar calcular tudo de cabeça direto para a saída pode dar um nó no cérebro. A melhor estratégia é construir a tabela verdade passo a passo, criando <strong>colunas intermediárias</strong> para cada operação, seguindo a ordem de precedência.</p>
+                
+                <p>Vamos montar a tabela verdade para a sua lógica da praia. Vamos dar letras para as nossas 3 hipóteses (entradas):</p>
+                <ul>
+                    <li><strong>A:</strong> Está sol</li>
+                    <li><strong>B:</strong> Acordou cedo</li>
+                    <li><strong>C:</strong> Está disposta</li>
+                </ul>
+                
+                <p>A nossa expressão lógica completa é: <strong>A + (B * C)</strong></p>
+                
+                <p>Como o <strong>AND (*)</strong> tem precedência sobre o <strong>OR (+)</strong>, nós criamos uma coluna especial só para o resultado de <code>B * C</code> antes de calcular a saída final (Y).</p>
+
+                <div class="tabela-verdade-exemplo">
+                    </div>
+
+                <p>Veja como fica fácil: primeiro você olha apenas para as colunas B e C e faz o AND. Depois, você pega esse resultado e faz um OR com a coluna A. Sem pressa e sem erro!</p>
+            </section>
+
+            <section>
+                <h2>Representação em Circuitos (Diagrama)</h2>
+                <p>Visualmente, na eletrônica, cada operador vira uma peça (porta lógica) conectada na outra. Onde o fio da saída de uma porta entra como se fosse a entrada da próxima.</p>
+                
+                <p>No nosso exemplo, os fios das entradas <strong>B</strong> e <strong>C</strong> entram primeiro em uma porta <strong>AND</strong>. A saída dessa porta se junta com o fio da entrada <strong>A</strong> para entrarem juntas em uma porta <strong>OR</strong>, que finalmente entrega o resultado se você vai ou não para a praia.</p>
+                
+                <div class="area-circuito-misto">
+                    // Aqui entrará o layout do circuito com as portas interligadas
+                </div>
+            </section>
+        </article>
+
+
+        <article>
+            <section>
+                <h2>Para quem não entendeu</h2>
+
+            </section>
+        </article>
+    
+    
+    
+    
+    
+    
+    <script src="aula4.js"></script>
+    </main>
+
+
+</div>
+</body>
+
+
+</html>

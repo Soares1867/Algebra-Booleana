@@ -1,0 +1,194 @@
+/* ========================================================
+   🎨 ESTILIZAÇÃO GERAL E PALETA BEGE/AZUL/VERDE (ESTÉTICA CANVA)
+   ======================================================== */
+
+/* Container Principal */
+.configurador-tabela {
+    padding: 25px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    max-width: 550px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.configurador-tabela h3 {
+    color: #111111;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: 900;
+}
+
+/* 🎛️ Painel de Opções Superior (Dropdowns) */
+.controles-gerador {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    background-color: rgba(227, 162, 116, 0.15); /* Fundo bege bem suave para os controles */
+    padding: 16px;
+    border-radius: 20px;
+}
+
+.campo-controle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.campo-controle label {
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: #111111;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.campo-controle select {
+    padding: 10px 12px;
+    border: 2px solid #7faad4; /* Borda azul fofa */
+    border-radius: 15px;
+    font-weight: bold;
+    color: #111111;
+    background-color: #ffffff;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.campo-controle select:focus {
+    border-color: #e3a274; /* Foca para o bege */
+}
+
+/* 📊 Estrutura de Caixa da Tabela Verdade (O bloco maior de fundo Bege) */
+.tabela-verdade {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Espaçamento fofo entre as linhas */
+    background-color: #e3a274; /* Bege do seu Canva */
+    padding: 25px;
+    border-radius: 28px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* Cabeçalho da Tabela (Linha com os títulos A, B, C, SAÍDA) */
+.cabecalho-tabela {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px 5px 35px; /* Compensa o espaço do número da linha */
+    font-size: 20px;
+    font-weight: 900;
+    color: #111111;
+}
+
+.titulo-coluna {
+    flex: 1;
+    text-align: center;
+}
+
+/* Alinhamento especial para o título da Saída */
+.titulo-coluna:last-child {
+    margin-left: 20px; 
+}
+
+/* Linhas de Valores (Estrutura de cada uma das linhas) */
+.linha-valores {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    transition: all 0.2s ease;
+}
+
+/* Organização dos Blocos Internos (Flexbox) */
+.grupo-entradas {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.15); /* Fundo sutil para agrupar as entradas */
+    padding: 8px 12px;
+    border-radius: 20px;
+    gap: 10px;
+    flex: 3;
+}
+
+.grupo-saida {
+    display: flex;
+    justify-content: center;
+    flex: 1;
+}
+
+/* Indicador do número do estado (1, 2, 3...) na esquerda */
+.numero-linha {
+    font-size: 16px;
+    font-weight: 900;
+    color: #111111;
+    margin-right: 5px;
+    width: 15px;
+}
+
+/* 📥 Caixinhas de Seleção das Entradas (Os ovais azuis do seu Canva) */
+.seletor-tabela {
+    background-color: #7faad4; /* Azul fofo */
+    color: #111111;
+    border: none;
+    border-radius: 15px; /* Oval igual ao desenho */
+    padding: 8px 5px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    text-align-last: center;
+    outline: none;
+    flex: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+/* 📤 Caixinha de Seleção da Resposta (O oval verde água do seu Canva) */
+.seletor-saida-tabela {
+    background-color: #61dfc2; /* Verde fofo */
+    color: #111111;
+    border: none;
+    border-radius: 15px; /* Oval igual ao desenho */
+    padding: 8px 12px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    text-align-last: center;
+    outline: none;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s ease;
+}
+
+/* 🌟 Efeito de transição e hover quando o usuário passa o mouse ou foca */
+.seletor-tabela:hover, .seletor-saida-tabela:hover {
+    filter: brightness(0.95);
+    transform: scale(1.02);
+}
+
+.seletor-saida-tabela:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(97, 223, 194, 0.4); /* Glow verde suave ao focar */
+}
+
+
+
+/*Estetiva da pagina*/
+body {
+    background-color: #f4f4f9; /* Cor das faixas laterais */
+    margin: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background-color: #ffffff; /* Fundo do seu conteúdo */
+    min-height: 100vh;         /* Faz o fundo branco ir até o final da tela */
+}
