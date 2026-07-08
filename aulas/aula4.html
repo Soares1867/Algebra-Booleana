@@ -279,12 +279,123 @@
 
         <article>
             <section>
-                <h2>Para quem não entendeu</h2>
+                <h2>Outros exemplos</h2>
+                <h3>Exemplo 1</h3>
+                <p>Para eu dar nota 10 em um filme, ele precisa ter boa direção e bons atores ou bom roteiro</p>
+                <p>Temos então:</p>
+                <p>A=boa direção</p>
+                <p>B=bom atores</p>
+                <p>C=bom roteiro</p>
+                <p>A expressao booleana fica:</p>
+                <p>(A * B) + C</p>
 
+                <p>Tabela verdade</p>
+                //tabela verdade
+
+                <p>Dessa forma passamos um filme para 3 pessoas, essas foram a avaliação</p>
+                <p>Pessoa 1: (1*0)+0</p>
+                <p>Pessoa 2: (1*1)+0</p>
+                <p>Pessoa 3: (0*1)+1</p>
+                <p>Qual pessoa colocou que o filme é ruim?</p>
+                <p>Pessoa 1: (1*0)+0 => 0+0 => 0</p>
+                <p>Pessoa 2: (1*1)+0 => 1+0 => 1</p>
+                <p>Pessoa 3: (0*1)+1 => 0+1 => 1</p>
+                <p>Apenas a primeira pessoa disse que o filme era ruim</p>
+            </section>
+                
+            <section>
+                <h3>Exemplo 2</h3>
+                <p>1*1+1+0+1*0</p>
+                <p>É possivel resolver essa expressão dessa forma, mas se eu colocar os parenteses, ficará mais facil, como posso colocar?</p>
+                <p>(1*1)+1+0+(1*0*1)</p>
+                <p>Veja que eu cercei aqueles que tinha o and, agora resolvemos</p>
+                <p>1*1 como tudo é 1, então a saida é 1</p>
+                <1>1*0*1 como nem tudo é 1, então a saida é 0</1>
+                <p>1+1+0+0 como tem no minimo 1 numero 1, então a saida é 1</p>
+            </section>
+
+
+            <section>
+                <h3>Exemplo 3</h3>
+                <p>1*(0+1)</p>
+                <p>Para viajar, eu preciso ter a passagem COMPRADA E também ter a confirmação do HOTEL OU da HOSPEDAGEM de um amigo </p>
+                <p>Vejamos que:</p>
+                <p>A= passagem COMPRADA</p>
+                <p>B=confirmação do HOTEL</p>
+                <p>C=vconfirmação da HOSPEDAGEM do amigo</p>
+                <p>Vamos supor que: (0*1)+1 </p>
+                <p>Eu não comprei a passagem, mas o hotel e o amigo confirmou, dessa forma, (0*1)=0, 0+1= 1, veja que deu 1,
+                Eu deveria ir para a viagem, mas na verdade eu não tenho passagem, então, o correto era 0*(1+1), 
+                ENTÃO 0*(1+1)= 0*1= 0 </p>
+                <p>Concluimos, que se passarma para voce uma expressão que tenha o parenteses  no or, não é um erro, justamente porque
+                tera casos que ele deve ser analizado primeiro. Por isso o parenteses () tem mais prioridade na  precedencia.
+                </p>        
+            </section>
+
+            <section>
+                <h3>Exemplo 4</h3>
+                <p>(1*0)+1'+0+1</p>
+                <p>Pela ordem de precedencia faremos 1*0, que é 0, ficando</p>
+                <p>0+1'+0+1</p>
+                <p>OBS: ' SIGNIFICA NEGAR</p>
+                <p>Então negamos oque o ' indica, no caso, esta 1', então ele vira 0, ficando</p>
+                <p>0+0+0+1</p>
+                <p>Como tem o 1 na exepressão apenas de or, vai dar 1</p>
+            </section>
+
+            <section>
+                <h3>Exemplo 5</h3>
+                <p>Diferença de (0*0)' para (0'*0')</p>
+                <p>Veja que a primeira expressão temos a negação no parenteses, e na segunda expressão temos a negação nos teros dentro do parenteses. COnsegue imaginar a diferença?</p>
+                <p>Vamo resolver a primeira expressão:
+                    Pela ordem de precedencia faremos oque esta dentro do parenteses primeiro.</p>
+                <p>(0*0)' => 0' => 1</p>
+                <p>Vamo resolver a segunda expressão:
+                    Pela ordem de precedencia faremos oque esta dentro do parenteses primeiro, e oque tem dentro do parenteses? Os termos negados 0' e 0', resolvendo da 1*1, que da 1</p>
+                <p>(0'*0') => 1*1 => 1</p>
+                <p>Mesmo que os resultados deram iguais por conhecidadencia, vejamos que o procedimento é diferente.
+                    O primeiro caso o not esta na saida, e o no segundo eles estão na entrada.
+                </p>
+            </section>
+        </article>
+
+
+        <article>
+            <section>
+                <h3>Teorema de Morgan</h3>
+                <p>Talves voce imagine que estavamos indo bem demais, e que era questão de tempo para começar a aparecer palavras estranhas,
+                    e que Morgan chegou só pra atrapalhar a sua vida.
+                </p>
+                <p>Mas a verdade é que eu precisava colocar um titulo para esse topico, então, vou pedir para que
+                    voce ignore o titulo, e vamos continuar a explicação.
+                </p>
+                <p>Para eu vencer o jogo eu preciso ter mais pontos (A), ou terminar primeiro (B)</p>
+                <p>Supomos que eu lhe diga que eu não venci, oque voce deduz?</p>
+                <p>(A+B)'</p>
+                //tabela verdade or
+                <p> A unica forma de eu perder é se eu não tenho mais pontos E não terminei primeiro</p>
+                <p>(A'*B')</p>
+                <p>Então dizer que se temos (A+B)' podemos dizer que é a mesma coisa que (A'*B')? Isso.</p>
+                <p>Mas se voce me dizer que nõ entendeu, ok, não vamos forçar a barra, pensaremos em outra forma de ver isso</p>
+                <p>Vamos supor que voce é um profissional que tem um aprendiz chamado Morgan.
+                    Morgan um dia corre até voce e diz que analisando alguns expressões booleanas percebera que:
+                    (A+B)' da essa tabela verdade:
+                </p>
+                //
+                <p>Oque é muito curioso, pois, voce, mais cedo, estava estudando uma expressão (A'*B'), que era diferente do Morgan, mas dava a mesma saida</p>
+                //
+                <p>Voce e morgan primeiro fizeram alguns testes para ver se fazia sentido deduzir</p>
+                //testes
+                <p>E sempre dava resultados iguais</p>
+                <p>Então voces resolveram deduzir atraves de tabela verdade</p>
+                //
+                <p>E então ficou provado que (A+B)'=(A'*B'), e como voces provaram, não existe caso algum que infrinja essa regra.</p>
+                <p>Então voces pensam em um nome para essa regra, que faz total sentido ser TEOREMA DE MORGAN</p>
+                <p>E como isso é util?</p>
             </section>
         </article>
     
-    
+        //Exemplos
     
     
     

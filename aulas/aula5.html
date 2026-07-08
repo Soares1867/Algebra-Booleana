@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 5:Porta NAD e NOR</title>
+    <link rel="stylesheet" href="aula5.css">
+</head>
+
+
+<body>
+<div class="container">
+    <header>
+        <a href="../index.html" class="btn-voltar">⬅ Voltar ao Menu de Aulas</a>
+    </header>
+    
+    <main>
+        <article>
+            <section>
+                <h1>Aula 5: Portas AND e NOR </h1>
+                <p class="subtitulo">Base teórica: Tocci - Sistemas Digitais</p>
+                <p>As portas NAND e NOR é combinações das portas and, or e not.
+                    Especificamente, And com Not e OR com Not.
+                </p>
+                <p>Primeiro veremos o NOR</p>
+
+                <h2>Porta NOR</h2>
+                <p>Vejamos  tabela verdade do or</p>
+                //tabela verdade
+                <p>Como sabemos ele sera verdade sempre que tiver algum 1, e 0 se todos forem 0</p>
+                <p>E se negarmos o or? E não estou dizendo as entradas, estou me referindo as saidas</p>
+                <p>(A+B)'</p>
+                //tabela verdade
+                <p>Então a saida de A+B da 0,1,1,1, se negarmos essas saidas fica 1,0,0,0, o inverso de OR é o NOR
+                    Damos o nome de nor justamente essa inversão de saida do OR, que seria facil de conseguir colocando um not na saida do OR
+                </p>
+                //Imagem
+                <p>Mas podemos tambem otimizar esse desenho para o nor, Pegamos o OR comum, e colocamos a bolinha, oque indica "ISSO É UM NOR"</p>
+            </section>
+        </article>
+
+        <article>
+            <section>
+                <h2>Porta NAND</h2>
+                <p>Vejamos  tabela verdade do and</p>
+                //tabela verdade
+                <p>Como sabemos ele sera verdade sempre que tiver todos 1, e 0 se tiver ao menos um 0</p>
+                <p>E se negarmos o and? E não estou dizendo as entradas, estou me referindo as saidas</p>
+                <p>(A*B)'</p>
+                //tabela verdade
+                <p>Então a saida de A*B da 0,0,0,1, se negarmos essas saidas fica 1,1,1,0, o inverso de AND é o NAND
+                    Damos o nome de nor justamente essa inversão de saida do AND, que seria facil de conseguir colocando um not na saida do AND
+                </p>
+                //Imagem
+                <p>Mas podemos tambem otimizar esse desenho para o nand, Pegamos o AND comum, e colocamos a bolinha, oque indica "ISSO É UM NAND"</p>
+            </section>
+        </article>
+
+    <script src="aula5.js"></script>
+    </main>
+</div>
+</body>
+
+
+</html>
