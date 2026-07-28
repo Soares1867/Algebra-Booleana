@@ -1,0 +1,276 @@
+/*-----------------------------------
+        Estetiva da pagina
+-----------------------------------*/
+body {
+    background-color: #f4f4f9; /* Cor das faixas laterais */
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    letter-spacing: 0.05em; /* Ajusta o espacinho entre as letras */
+    line-height: 1.6;        /* Deixa o espaçamento entre as linhas confortável como o da extensão */
+}
+
+.container {
+    background-color: #f4f1ea;
+    max-width: 800px; 
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+h1, h2, h3 {
+    color: #111; /* Um pouco mais escuro para excelente contraste */
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+
+/*-----------------------------------
+        Imagem
+-----------------------------------*/
+/* Espaço reservado para as imagens*/
+.espaco-imagem {
+    width: 100%;
+    max-width: 400px;           /* Limita a largura máxima do desenho */
+    margin: 15px auto;          /* Centraliza o bloco na página */
+    padding: 10px;
+    background-color: #fcfcfc;  /* Fundo cinza bem claro */
+    border: 2px dashed #bbb;    /* Borda pontilhada indicando o espaço da foto */
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* Garante que a imagem se ajuste bem dentro do espaço */
+.espaco-imagem img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+
+
+
+/*-----------------------------------
+        Bloco Insigth
+-----------------------------------*/
+.bloco-insight {
+    background-color: #e8f4fd; /* cor de fundo do bloco */
+    border-left: 5px solid #0056b3; /* Borda lateral*/
+    padding: 20px; /*margem do texto do conteudo interno ao bloco em relação ao conteudo fora do bloco*/
+    margin: 30px 0; /*margem do bloco em relação ao conteudo externo*/
+    border-radius: 4px; /*arredondar*/
+}
+
+.bloco-insight p {
+    margin: 10px; /*margem do paragrafo em relação a borda do bloco*/
+}
+
+.bloco-insight .pergunta {
+    color: #333;
+    font-style: italic;
+}
+
+.bloco-insight .resposta {
+    color: #0056b3;
+    font-size: 18px;
+    font-weight: bold; /*negrito*/
+
+    
+}
+
+
+
+
+/*-----------------------------------
+        Destaques
+-----------------------------------*/
+/* Destaque dramático para a frase final do problema */
+.alerta-texto {
+    color: #c92a2a;
+    font-weight: bold;
+    background-color: #fff5f5;
+    padding: 12px;
+    border-left: 4px solid #ff6b6b;
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+/* Estilo para destacar os números no meio do texto */
+.num-destaque {
+    background-color: #0056b3; /* Azul Mackenzie */
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-family: monospace;
+    font-size: 16px;
+}
+
+
+
+
+
+/*-----------------------------------
+        Tabela
+-----------------------------------*/
+
+.tabela-container {
+    width: 100%;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.tabela-container th, .tabela-container td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabela-container th {
+    background-color: #f8f9fa;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Efeito zebrado sutil nas linhas da tabela o primeiro é para a linhas pares, e o segundo para as impares*/
+.tabela-container tbody tr:nth-of-type(even) {
+    background-color: #f9f9f9;
+}
+.tabela-container tbody tr:nth-of-type(odd) {
+    background-color:  #e8f4fd;
+}
+
+
+
+
+
+/*-----------------------------------
+        Conversor de bases
+-----------------------------------*/
+/* O bloco maior de fundo (Bege do seu Canva) */
+.conversor-base {
+    background-color: #e3a274; /*cor do bloco*/
+    border-radius: 28px; /*arredondamento*/
+    padding: 30px 25px; /*espaçamento interno*/
+    max-width: 380px; /*o espaço maximo que o bloco vai atingir*/
+    margin: 40px auto; /*espaçamento externo*/
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /*sombra: 0 centraliza na horizontal; 8 desloca a sombra para baixo; 20 intensidade do desfoque(blur); cor*/
+    font-family: 'Segoe UI', Roboto, sans-serif;
+
+    display: flex; /*alinha os elementos internos de um bloco pai, pois caso o contrario teria organizar tamnho e altura manualmente, aqui ele faz sozinho*/
+    flex-direction: column; /*por padrão o flez deixa todos os filhos um do lado do outro, então o column deixa em uma coluna*/
+    gap:12px;/*sem ter que usar margem em todos os elementos, usa o gap que da margem entre todos os elementos*/
+
+}
+
+/*Titulo e escolha da base numerica ficam lado a lado nesse cabeçalho*/
+.cabecalho-base {
+    display: flex;
+    justify-content: space-between;/*cada filho vai ir para um canto do pai*/
+    align-items: center; /*cada filho no seu canto justify-content, mas cenralizados no seu pai*/
+}
+
+/*Estilo do titulo: Base atual e a transformada*/
+.titulo-base {
+    font-size: 22px;
+    font-weight: bold;
+    color: #111111;
+    letter-spacing: 0.5px;
+}
+
+/* As pílulas pequenas com o número da base */
+.pilula-base {
+    font-size: 18px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 10px;
+    
+    /* AS LINHAS MÁGICAS PARA CORRIGIR O TAMANHO: */
+    width: 60px;          /* Força a caixinha a ser pequena */
+    text-align: center;   /* Centraliza o "10" ou o "2" */
+    border: none;         /* Remove a borda padrão de input */
+    outline: none;        /* Remove a linha preta ao clicar */
+    background-color: #ffffff;
+}
+
+/* A caixa azul onde o usuário digita (Base 10) */
+.caixa-digitar {
+    border: none;
+    border-radius: 20px;
+    padding: 20px;
+    font-size: 48px; /* Número bem grande e destacado */
+    font-weight: bold;
+    text-align: center;
+    outline: none;  /* Remove a linha preta ao clicar */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* A caixa verde onde o resultado aparece (Base 2) */
+.caixa-resultado {
+    background-color: #ffffff;
+    color: #111111;
+    border-radius: 20px;
+    padding: 20px;
+    font-size: 48px;
+    font-weight: bold;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 58px;
+}
+
+/* Estrutura de cada uma das duas seções */
+.secao-base {
+    display: flex;
+    flex-direction: column;
+    gap:12px;/*sem ter que usar margem em todos os elementos, usa o gap que da margem entre todos os elementos*/
+
+}
+
+
+/* Garante que o texto de exemplo (placeholder) não fique sumido */
+/* Estilo do texto de exemplo (placeholder) nos inputs */
+.caixa-digitar::placeholder,
+.pilula-base::placeholder {
+    color: #a0a0a0;       /* Cor cinza suave */
+    font-size: 0.5em;     /* Tamanho menor para caber na caixa grande */
+    font-weight: normal;  /* Tira o negrito pesado do placeholder */
+}
+
+
+/* Estilo para o texto inicial de resultado */
+.caixa-resultado .texto-placeholder {
+    color: #a0a0a0;
+    font-size: 0.5em; /* Tamanho menor para caber bonito */
+    font-weight: normal;
+}
+
+
+
+/*----------------------------------------
+    Topo da pagina: Voltar e Subtituilo
+------------------------------------------*/
+
+/* Estilo para o link/botão de voltar */
+.btn-voltar {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.btn-voltar:hover {
+    color: #003d82;
+    text-decoration: underline;
+}
+
+/* Subtítulo da aula */
+.subtitulo {
+    font-style: italic;
+    color: #666;
+    margin-top: -10px;
+    margin-bottom: 30px;
+}
