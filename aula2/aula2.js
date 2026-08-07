@@ -48,6 +48,10 @@ caixaNumDecimal.addEventListener('input', function() {
 
         // Substitui o printf! Manda o resultado direto para a caixa verde do HTML
         caixaResultado.textContent = resultadoFinal;
+
+        //Para tirar a palavra resutado cinza do resultado e colcar em preto o valor, olaceholder só tem em input, como ele é um span, tive que improvisar
+        caixaResultado.classList.remove('texto-placeholder');
+        caixaResultado.style.color = 'black';
     }
 
 
@@ -73,6 +77,10 @@ caixaNumDecimal.addEventListener('input', function() {
         }
 
          caixaResultado.textContent = soma;
+
+         //Para tirar a palavra resutado cinza do resultado e colcar em preto o valor, olaceholder só tem em input, como ele é um span, tive que improvisar
+        caixaResultado.classList.remove('texto-placeholder');
+        caixaResultado.style.color = 'black';
     }
 
 });
